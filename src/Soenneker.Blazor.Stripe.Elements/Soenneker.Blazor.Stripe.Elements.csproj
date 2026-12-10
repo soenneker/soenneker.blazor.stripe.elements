@@ -49,7 +49,7 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.158" />
         <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.481" />
-        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4258" />
+        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4260" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1917" />
         <PackageReference Include="Soenneker.Stripe.Dtos.JsError" Version="11.0.15" />
         <PackageReference Include="Soenneker.Enums.CurrencyCodes" Version="11.0.135" />
