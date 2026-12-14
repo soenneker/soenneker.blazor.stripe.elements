@@ -50,11 +50,11 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.163" />
         <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.481" />
-        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4274" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1950" />
+        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4275" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1954" />
         <PackageReference Include="Soenneker.Stripe.Dtos.JsError" Version="11.0.15" />
-        <PackageReference Include="Soenneker.Enums.CurrencyCodes" Version="11.0.136" />
-        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.181" />
+        <PackageReference Include="Soenneker.Enums.CurrencyCodes" Version="11.0.137" />
+        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.183" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.Stripe.Elements.Tests" />
@@ -66,6 +66,6 @@
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.16" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.154" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.156" PrivateAssets="all" />
     </ItemGroup>
 </Project>
