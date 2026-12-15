@@ -55,7 +55,7 @@
         <PackageReference Include="Soenneker.Stripe.Dtos.JsError" Version="11.0.17" />
         <PackageReference Include="Soenneker.Enums.CurrencyCodes" Version="11.0.141" />
         <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.192" />
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2865" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2866" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.Stripe.Elements.Tests" />
