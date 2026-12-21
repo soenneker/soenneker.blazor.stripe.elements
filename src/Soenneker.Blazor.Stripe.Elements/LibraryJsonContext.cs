@@ -28,6 +28,19 @@ namespace Soenneker.Blazor.Stripe.Elements;
 [JsonSerializable(typeof(object[]))]
 internal partial class LibraryJsonContext : JsonSerializerContext
 {
+    // The metadata context needs a visible converter declaration before enum source generation.
+    internal static T ReadEnum<T>(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options, JsonConverter<T> converter, string error)
+    {
+        try
+        {
+            return converter.Read(ref reader, type, options)!;
+        }
+        catch (JsonException)
+        {
+            throw new JsonException(error);
+        }
+    }
+
     internal static JsonTypeInfo<T> Get<T>() =>
         (JsonTypeInfo<T>)MetadataOptionsHolder.Value.GetTypeInfo(typeof(T));
 
@@ -70,8 +83,10 @@ internal partial class LibraryJsonContext : JsonSerializerContext
 
 internal sealed class StripeAddressAutocompleteModeMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressAutocompleteMode>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressAutocompleteModeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressAutocompleteMode Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressAutocompleteMode.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeAddressAutocompleteMode value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeAddressAutocompleteMode value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressAutocompleteMode value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -79,8 +94,10 @@ internal sealed class StripeAddressAutocompleteModeMetadataConverter : JsonConve
 
 internal sealed class StripeAddressDisplayNameOptionMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressDisplayNameOption>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressDisplayNameOptionJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressDisplayNameOption Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressDisplayNameOption.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeAddressDisplayNameOption value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeAddressDisplayNameOption value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressDisplayNameOption value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -88,8 +105,10 @@ internal sealed class StripeAddressDisplayNameOptionMetadataConverter : JsonConv
 
 internal sealed class StripeAddressFieldsPhoneOptionMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressFieldsPhoneOption>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressFieldsPhoneOptionJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressFieldsPhoneOption Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressFieldsPhoneOption.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeAddressFieldsPhoneOption value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeAddressFieldsPhoneOption value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressFieldsPhoneOption value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -97,8 +116,10 @@ internal sealed class StripeAddressFieldsPhoneOptionMetadataConverter : JsonConv
 
 internal sealed class StripeAddressModeMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressMode>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressModeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressMode Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressMode.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeAddressMode value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeAddressMode value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressMode value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -106,8 +127,10 @@ internal sealed class StripeAddressModeMetadataConverter : JsonConverter<Soennek
 
 internal sealed class StripeAddressValidationPhoneRequiredMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressValidationPhoneRequired>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressValidationPhoneRequiredJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressValidationPhoneRequired Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressValidationPhoneRequired.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeAddressValidationPhoneRequired value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeAddressValidationPhoneRequired value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeAddressValidationPhoneRequired value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -115,8 +138,10 @@ internal sealed class StripeAddressValidationPhoneRequiredMetadataConverter : Js
 
 internal sealed class StripeBillingAddressFieldOptionMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeBillingAddressFieldOption>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeBillingAddressFieldOptionJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeBillingAddressFieldOption Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeBillingAddressFieldOption.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeBillingAddressFieldOption value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeBillingAddressFieldOption value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeBillingAddressFieldOption value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -124,8 +149,10 @@ internal sealed class StripeBillingAddressFieldOptionMetadataConverter : JsonCon
 
 internal sealed class StripeCardElementIconStyleMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeCardElementIconStyle>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeCardElementIconStyleJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeCardElementIconStyle Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeCardElementIconStyle.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeCardElementIconStyle value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeCardElementIconStyle value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeCardElementIconStyle value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -133,8 +160,10 @@ internal sealed class StripeCardElementIconStyleMetadataConverter : JsonConverte
 
 internal sealed class StripeDeveloperAssistantEnabledMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeDeveloperAssistantEnabled>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeDeveloperAssistantEnabledJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeDeveloperAssistantEnabled Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeDeveloperAssistantEnabled.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeDeveloperAssistantEnabled value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeDeveloperAssistantEnabled value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeDeveloperAssistantEnabled value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -142,8 +171,10 @@ internal sealed class StripeDeveloperAssistantEnabledMetadataConverter : JsonCon
 
 internal sealed class StripeElementsCaptureMethodMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsCaptureMethod>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsCaptureMethodJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsCaptureMethod Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsCaptureMethod.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeElementsCaptureMethod value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeElementsCaptureMethod value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsCaptureMethod value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -151,8 +182,10 @@ internal sealed class StripeElementsCaptureMethodMetadataConverter : JsonConvert
 
 internal sealed class StripeElementsLoaderMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsLoader>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsLoaderJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsLoader Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsLoader.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeElementsLoader value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeElementsLoader value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsLoader value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -160,8 +193,10 @@ internal sealed class StripeElementsLoaderMetadataConverter : JsonConverter<Soen
 
 internal sealed class StripeElementsModeMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsMode>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsModeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsMode Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsMode.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeElementsMode value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeElementsMode value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsMode value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -169,8 +204,10 @@ internal sealed class StripeElementsModeMetadataConverter : JsonConverter<Soenne
 
 internal sealed class StripeElementsSetupFutureUsageMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsSetupFutureUsage>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsSetupFutureUsageJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsSetupFutureUsage Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsSetupFutureUsage.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeElementsSetupFutureUsage value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeElementsSetupFutureUsage value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsSetupFutureUsage value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -178,8 +215,10 @@ internal sealed class StripeElementsSetupFutureUsageMetadataConverter : JsonConv
 
 internal sealed class StripeElementsThemeMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsTheme>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsThemeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsTheme Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsTheme.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeElementsTheme value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeElementsTheme value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeElementsTheme value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -187,8 +226,10 @@ internal sealed class StripeElementsThemeMetadataConverter : JsonConverter<Soenn
 
 internal sealed class StripeInputsModeMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeInputsMode>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeInputsModeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeInputsMode Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeInputsMode.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeInputsMode value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeInputsMode value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeInputsMode value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -196,8 +237,10 @@ internal sealed class StripeInputsModeMetadataConverter : JsonConverter<Soenneke
 
 internal sealed class StripeLabelsModeMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeLabelsMode>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeLabelsModeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeLabelsMode Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeLabelsMode.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeLabelsMode value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeLabelsMode value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeLabelsMode value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -205,8 +248,10 @@ internal sealed class StripeLabelsModeMetadataConverter : JsonConverter<Soenneke
 
 internal sealed class StripePaymentElementLayoutTypeMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripePaymentElementLayoutType>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripePaymentElementLayoutTypeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripePaymentElementLayoutType Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripePaymentElementLayoutType.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripePaymentElementLayoutType value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripePaymentElementLayoutType value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripePaymentElementLayoutType value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -214,8 +259,10 @@ internal sealed class StripePaymentElementLayoutTypeMetadataConverter : JsonConv
 
 internal sealed class StripeSyncAddressCheckboxOptionMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeSyncAddressCheckboxOption>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeSyncAddressCheckboxOptionJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeSyncAddressCheckboxOption Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeSyncAddressCheckboxOption.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeSyncAddressCheckboxOption value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeSyncAddressCheckboxOption value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeSyncAddressCheckboxOption value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -223,8 +270,10 @@ internal sealed class StripeSyncAddressCheckboxOptionMetadataConverter : JsonCon
 
 internal sealed class StripeTermsDisplayOptionMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeTermsDisplayOption>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeTermsDisplayOptionJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeTermsDisplayOption Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeTermsDisplayOption.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeTermsDisplayOption value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeTermsDisplayOption value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeTermsDisplayOption value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -232,8 +281,10 @@ internal sealed class StripeTermsDisplayOptionMetadataConverter : JsonConverter<
 
 internal sealed class StripeWalletDisplayOptionMetadataConverter : JsonConverter<Soenneker.Blazor.Stripe.Elements.Enums.StripeWalletDisplayOption>
 {
+    private static readonly Soenneker.Blazor.Stripe.Elements.Enums.StripeWalletDisplayOptionJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Stripe.Elements.Enums.StripeWalletDisplayOption Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Stripe.Elements.Enums.StripeWalletDisplayOption.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown StripeWalletDisplayOption value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown StripeWalletDisplayOption value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Stripe.Elements.Enums.StripeWalletDisplayOption value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -241,8 +292,10 @@ internal sealed class StripeWalletDisplayOptionMetadataConverter : JsonConverter
 
 internal sealed class CurrencyCodeMetadataConverter : JsonConverter<Soenneker.Enums.CurrencyCodes.CurrencyCode>
 {
+    private static readonly Soenneker.Enums.CurrencyCodes.CurrencyCodeJsonConverter _converter = new();
+
     public override Soenneker.Enums.CurrencyCodes.CurrencyCode Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Enums.CurrencyCodes.CurrencyCode.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown CurrencyCode value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown CurrencyCode value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Enums.CurrencyCodes.CurrencyCode value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
